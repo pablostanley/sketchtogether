@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sketch Together by Pablo Stanley: Design, Comics and Free Illustrations</title>
-<meta name="description" content="Sketch Together was where Pablo Stanley taught design, on YouTube and at events in Mexico City. Find his portfolio, newsletter, comics and free illustrations.">
+<title>Sketch Together by Pablo Stanley: Design Videos on YouTube</title>
+<meta name="description" content="Sketch Together is Pablo Stanley's YouTube channel about design. Watch the videos, and find his portfolio, newsletter, comics and free illustrations.">
 <link rel="canonical" href="https://sketchtogether.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sketch Together">
 <meta property="og:title" content="Sketch Together by Pablo Stanley">
-<meta property="og:description" content="Where Pablo Stanley taught design. Find his portfolio, newsletter, comics and free illustrations.">
+<meta property="og:description" content="Pablo Stanley's YouTube channel about design. Also his portfolio, newsletter, comics and free illustrations.">
 <meta property="og:url" content="https://sketchtogether.io/">
 <meta property="og:image" content="https://sketchtogether.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://sketchtogether.io/#website","url":"https://sketchtogether.io/","name":"Sketch Together","publisher":{"@id":"https://pablostanley.com/#person"}},
+{"@type":"WebSite","@id":"https://sketchtogether.io/#website","url":"https://sketchtogether.io/","name":"Sketch Together","sameAs":["https://www.youtube.com/sketchtogethertv"],"publisher":{"@id":"https://pablostanley.com/#person"}},
 {"@type":"Person","@id":"https://pablostanley.com/#person","name":"Pablo Stanley","url":"https://pablostanley.com","jobTitle":"Designer","sameAs":["https://pablostanley.substack.com","https://medium.com/the-design-team","https://www.youtube.com/sketchtogethertv","https://github.com/pablostanley"]}
 ]}
 </script>
@@ -57,25 +57,53 @@ h1 .by{font-size:.36em;line-height:1;letter-spacing:-.03em;margin:.6em 0 0 .08em
 .cards h3 svg{flex:none;width:.62em;height:.62em;transition:transform .18s ease-out}
 .cards p{margin-top:.35rem;color:var(--soft);text-wrap:pretty}
 
+/* The videos: one big, three small. On phones the small ones swipe sideways. */
+.hi a{text-underline-offset:.18em;text-decoration-thickness:.08em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem}
+.top .now{margin:0}
+.videos{grid-template-columns:repeat(3,1fr);margin-bottom:clamp(2.5rem,5vw,4rem)}
+.videos .big{grid-column:1/-1}
+.videos .pic{position:relative;aspect-ratio:16/9}
+.videos h3{font-size:clamp(1.125rem,1.5vw,1.375rem)}
+.videos .big a{display:grid;grid-template-columns:2fr 1fr;column-gap:var(--gap);align-content:center}
+.videos .big .pic{grid-row:1/3}
+.videos .big h3{align-self:end;margin:0;font-size:clamp(1.75rem,3.4vw,3rem);line-height:1;letter-spacing:-.03em}
+.videos .big p{align-self:start;margin-top:.75rem}
+.play{position:absolute;left:.75rem;bottom:.75rem;width:3rem;height:auto}
+.videos .big .play{width:4.25rem;left:1rem;bottom:1rem}
+
 footer{background:var(--red);margin-top:clamp(3rem,6vw,5rem);padding:clamp(2.5rem,5vw,4rem) 0 max(clamp(2.5rem,5vw,4rem),env(safe-area-inset-bottom))}
 footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:end}
 footer h2{grid-column:1/-1;font-size:clamp(3rem,8vw,6.5rem);line-height:.9;letter-spacing:-.04em;margin-left:-.03em}
 footer p{max-width:30rem;font-size:clamp(1.0625rem,1.45vw,1.25rem);margin-top:.75rem;text-wrap:pretty}
 .button{display:flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.75rem 1.5rem;border-radius:.5rem;background:#000;font-weight:700;text-align:center;text-decoration:none;transition:background-color .18s ease-out,color .18s ease-out}
 
+.sub{min-height:3rem;padding:.5rem 1.25rem;background:var(--red)}
+
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cards a:active{background:#262626}
-.button:active{background:#fff;color:#000}
+.button:active,.sub:active{background:#fff;color:#000}
 @media(hover:hover) and (pointer:fine){
 .cards a:hover{background:#1c1c1c}
 .cards a:hover img{transform:scale(1.03)}
 .cards a:hover h3 svg{transform:translate(.12em,-.12em)}
-.button:hover{background:#fff;color:#000}
+.button:hover,.sub:hover{background:#fff;color:#000}
+.hi a:hover{text-decoration-thickness:.14em}
 }
+@media(max-width:64rem){.play{width:2rem;left:.5rem;bottom:.5rem}.videos .big .play{width:2.75rem;left:.75rem;bottom:.75rem}}
 @media(max-width:46rem){
 header{grid-template-columns:1fr;gap:1.75rem}
 h1{font-size:clamp(3.5rem,20.5vw,7rem)}
 .cards{grid-template-columns:1fr;gap:.5rem}
+.top{flex-direction:column;align-items:stretch}
+.button.sub{min-height:3.25rem}
+.videos{--edge:calc(var(--x) - var(--pad));display:flex;flex-wrap:nowrap;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);margin-left:calc(var(--x)*-1);margin-right:calc(var(--x)*-1);padding:0 var(--edge);scrollbar-width:none}
+.videos::-webkit-scrollbar{display:none}
+.videos li{flex:0 0 82%;scroll-snap-align:start}
+.videos .big a{display:block;align-content:normal}
+.videos .big h3,.videos h3{margin-top:1rem;font-size:1.375rem;line-height:1.15;letter-spacing:-.02em}
+.videos .big p{margin-top:.35rem}
+.videos .play,.videos .big .play{width:2.5rem;left:.625rem;bottom:.625rem}
 footer .wrap{grid-template-columns:1fr;gap:1.25rem}
 footer h2{font-size:clamp(3rem,16vw,6rem)}
 }
@@ -86,23 +114,34 @@ footer h2{font-size:clamp(3rem,16vw,6rem)}
 <header class="wrap">
 <div>
 <h1><span>sketch</span> <span>together</span> <span class="by">by pablo stanley</span></h1>
-<p class="hi">Hi, I'm Pablo Stanley. I design and I draw. Sketch Together was where I taught design, first on YouTube and later at events in Mexico City. I don't do the events anymore, but I'm still making things.</p>
+<p class="hi">Hi, I'm Pablo Stanley. I design and I draw. Sketch Together is <a href="https://www.youtube.com/sketchtogethertv">my YouTube channel</a>, where I teach design. I also did Sketch Together events in Mexico City for a while. I don't do those anymore, but I'm still making videos.</p>
 </div>
 <div class="teaching"><img src="/img/teaching.webp" width="1200" height="855" alt="Pablo Stanley teaching a design workshop to a room of people with laptops" fetchpriority="high"></div>
 </header>
 <main class="wrap">
-<h2 class="now">where to find me</h2>
+<section aria-labelledby="videos">
+<div class="top"><h2 class="now" id="videos">watch on youtube</h2><a class="button sub" href="https://www.youtube.com/sketchtogethertv?sub_confirmation=1">Subscribe on YouTube</a></div>
+<ul class="cards videos">
+<li class="big"><a href="https://www.youtube.com/watch?v=8q0pwh98qmU"><div class="pic"><img src="/img/video-composer.webp" width="1280" height="720" alt="Pablo Stanley with a hand on his face, next to a chat box and the words: how hard can it be?"><svg class="play" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#d43a2a"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></div><h3>Designing a composer</h3><p>15 minutes on designing the box where you type to an AI.</p></a></li>
+<li><a href="https://www.youtube.com/watch?v=7Fu5U-z4AcQ"><div class="pic"><img src="/img/video-keynote.webp" width="800" height="450" loading="lazy" alt="Parallax with Keynote"><svg class="play" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#d43a2a"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></div><h3>Parallax animation with Keynote</h3><p>The most watched video on the channel.</p></a></li>
+<li><a href="https://www.youtube.com/watch?v=wuhgLGLrMoM"><div class="pic"><img src="/img/video-auto-layout.webp" width="800" height="450" loading="lazy" alt="UI Card with Auto Layout"><svg class="play" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#d43a2a"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></div><h3>UI card with Auto Layout</h3><p>From the Figma crash course.</p></a></li>
+<li><a href="https://www.youtube.com/watch?v=O3fVMm-Ef0Y"><div class="pic"><img src="/img/video-typography.webp" width="800" height="450" loading="lazy" alt="Good Typography for Web and Mobile Apps"><svg class="play" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="13" fill="#d43a2a"/><path d="M27 14v20l18-10z" fill="#fff"/></svg></div><h3>Typography for web and mobile apps</h3><p>5 basic guidelines.</p></a></li>
+</ul>
+</section>
+<h2 class="now">where else to find me</h2>
 <ul class="cards">
 <li><a href="https://pablostanley.com"><div class="pic"><img src="/img/portfolio.webp" width="800" height="600" alt="Drawing of a guy with curly hair holding a red cube"></div><h3>Pablo Stanley's portfolio <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>All my products, design tools, characters and books.</p></a></li>
 <li><a href="https://pablostanley.substack.com"><div class="pic"><img src="/img/substack.webp" width="1200" height="800" alt="Ink drawing of a character in a big helmet with stickers"></div><h3>Pablo Stanley's newsletter <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>I write about design, AI and making things, on Substack.</p></a></li>
 <li><a href="https://medium.com/the-design-team"><div class="pic"><img src="/img/comics.webp" width="1024" height="658" loading="lazy" alt="Comic of a design team screaming in a yellow bus that is about to go off a cliff"></div><h3>The Design Team comics <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>Comics about working in a design team, on Medium.</p></a></li>
 <li><a href="https://pablostanley.com/illustrations"><div class="pic"><img src="/img/illustrations.webp" width="1200" height="733" loading="lazy" alt="Open Doodles, sketchy people running, dancing and reading on a mint background"></div><h3>Free illustrations <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>Open Peeps, Humaaans, Open Doodles, Avataaars and more.</p></a></li>
+<li><a href="https://www.desigeist.com"><div class="pic"><img src="/img/desigeist.webp" width="1000" height="667" loading="lazy" alt="A wall of illustrations, posters and photos on Desigeist"></div><h3>Desigeist, design inspiration <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>Illustrations, posters, type and websites I like, all in one place.</p></a></li>
+<li><a href="https://efecto.app"><div class="pic"><img src="/img/efecto.webp" width="1000" height="667" loading="lazy" alt="Drawing of people and robots designing together on an island"></div><h3>Efecto, a design tool <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>The design tool I'm building, for humans and robots.</p></a></li>
 </ul>
 </main>
 <footer>
 <div class="wrap">
 <h2 lang="es">gracias!</h2>
-<p>If you came to an event or watched the videos, thank you.</p>
+<p>If you watched the videos or came to an event, thank you.</p>
 <a class="button" href="https://pablostanley.substack.com">Get my newsletter</a>
 </div>
 </footer>

@@ -1,6 +1,6 @@
 # sketchtogether.io
 
-A small link page. It replaced the Mexico City design events site in December 2026.
+The home of the [Sketch Together YouTube channel](https://www.youtube.com/sketchtogethertv), plus links to the rest of Pablo's things. It replaced the Mexico City design events site in December 2026.
 
 It keeps the type, black and red of that site, which still lives at sketch-together.webflow.io. The Modern Era font loads from that Webflow project, because the files are licensed and this repo is public. If that project is ever deleted, the page falls back to the system font.
 
