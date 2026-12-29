@@ -3,51 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sketch Together, by Pablo Stanley</title>
-<meta name="description" content="An old Pablo Stanley site, from when I did courses and events. Here is where to find me now.">
+<title>Sketch Together by Pablo Stanley: Design, Comics and Free Illustrations</title>
+<meta name="description" content="Sketch Together was where Pablo Stanley taught design, on YouTube and at events in Mexico City. Find his portfolio, newsletter, comics and free illustrations.">
 <link rel="canonical" href="https://sketchtogether.io/">
-<meta property="og:title" content="Sketch Together, by Pablo Stanley">
-<meta property="og:description" content="An old site of mine, from when I did courses and events. Here is where to find me now.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sketch Together">
+<meta property="og:title" content="Sketch Together by Pablo Stanley">
+<meta property="og:description" content="Where Pablo Stanley taught design. Find his portfolio, newsletter, comics and free illustrations.">
 <meta property="og:url" content="https://sketchtogether.io/">
 <meta property="og:image" content="https://sketchtogether.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sketch Together by Pablo Stanley, next to his drawing of a guy holding a red cube">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f5f4">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://cdn.prod.website-files.com" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://sketchtogether.io/#website","url":"https://sketchtogether.io/","name":"Sketch Together","publisher":{"@id":"https://pablostanley.com/#person"}},
+{"@type":"Person","@id":"https://pablostanley.com/#person","name":"Pablo Stanley","url":"https://pablostanley.com","jobTitle":"Designer","sameAs":["https://pablostanley.substack.com","https://medium.com/the-design-team","https://www.youtube.com/sketchtogethertv","https://github.com/pablostanley"]}
+]}
+</script>
 <style>
+/* The type and colors of the 2023 Sketch Together site. The font files stay on
+   its Webflow project: they are licensed, so they don't go in this public repo. */
+@font-face{font-family:"Modern Era";font-weight:400;font-display:swap;src:url(https://cdn.prod.website-files.com/64d031527401a5fdab25fdd0/64d03e284fd8ef1e48b6d128_ModernEra-Regular.woff2) format("woff2")}
+@font-face{font-family:"Modern Era";font-weight:700;font-display:swap;src:url(https://cdn.prod.website-files.com/64d031527401a5fdab25fdd0/64d03e28c1a8218bcbb14a0f_ModernEra-Bold.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0}
-/* Light on purpose: the doodle is black ink. */
-:root{color-scheme:light;--bg:#f5f5f4;--ink:#1f1f1e;--soft:#585856;--line:#ddddda;--pink:#ff7a93}
-body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:34rem;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:max(1.5rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left))}
-img{display:block;width:min(17rem,70%);height:auto;margin:0 auto 1.25rem}
-h1{font-size:clamp(2rem,9vw,2.75rem);line-height:1.05;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
-p{margin-top:.875rem;color:var(--soft);text-wrap:pretty}
-ul{list-style:none;padding:0;margin-top:1.75rem;border-top:1px solid var(--line)}
-a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem;padding:.75rem .25rem;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-a b{display:block;font-weight:600;line-height:1.25}
-a small{display:block;font-size:.9375rem;color:var(--soft);line-height:1.35}
-a svg{flex:none;width:1.25rem;height:1.25rem;transition:transform .16s ease-out}
-a:active{background:var(--pink)}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:.25rem}
-@media(hover:hover) and (pointer:fine){a:hover{background:var(--pink)}a:hover small{color:var(--ink)}a:hover svg{transform:translateX(.25rem)}}
-@media(prefers-reduced-motion:reduce){a svg{transition:none}}
+:root{color-scheme:dark;--red:#d43a2a;--soft:rgb(255 255 255/.72);--gap:calc(1.5rem + clamp(.25rem,1vw,.75rem));--x:clamp(1.25rem,3.75vw,3rem);--l:max(var(--x),env(safe-area-inset-left));--r:max(var(--x),env(safe-area-inset-right))}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{background:#000;color:#fff;font:400 1.0625rem/1.45 "Modern Era","Avenir Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:84rem;margin:0 auto;padding-left:var(--l);padding-right:var(--r)}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+
+header{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:end;padding-top:max(1.75rem,env(safe-area-inset-top));padding-bottom:clamp(2.5rem,5vw,4rem)}
+h1{font-size:clamp(3.75rem,10.5vw,8.5rem);line-height:.84;letter-spacing:-.045em;margin-left:-.04em}
+h1 span{display:block}
+h1 .by{font-size:.36em;line-height:1;letter-spacing:-.03em;margin:.6em 0 0 .08em}
+.hi{max-width:34rem;margin-top:clamp(1.5rem,3vw,2.25rem);font-size:clamp(1.0625rem,1.45vw,1.25rem);text-wrap:pretty}
+.teaching{aspect-ratio:7/5;border-radius:.5rem;overflow:hidden}
+
+.now{font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.02em;margin-bottom:.75rem}
+/* Each card is wider than its picture by --pad on every side, so the hover has room. */
+.cards{--pad:.75rem;list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(.25rem,1vw,.75rem);margin:0 calc(var(--pad)*-1)}
+.cards a{display:block;height:100%;padding:var(--pad) var(--pad) 1.25rem;border-radius:1rem;text-decoration:none;transition:background-color .18s ease-out}
+.pic{aspect-ratio:3/2;border-radius:.5rem;overflow:hidden}
+.pic img{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cards h3{display:flex;align-items:baseline;gap:.4em;margin-top:1rem;font-size:clamp(1.375rem,2.1vw,1.75rem);line-height:1.15;letter-spacing:-.02em}
+.cards h3 svg{flex:none;width:.62em;height:.62em;transition:transform .18s ease-out}
+.cards p{margin-top:.35rem;color:var(--soft);text-wrap:pretty}
+
+footer{background:var(--red);margin-top:clamp(3rem,6vw,5rem);padding:clamp(2.5rem,5vw,4rem) 0 max(clamp(2.5rem,5vw,4rem),env(safe-area-inset-bottom))}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:end}
+footer h2{grid-column:1/-1;font-size:clamp(3rem,8vw,6.5rem);line-height:.9;letter-spacing:-.04em;margin-left:-.03em}
+footer p{max-width:30rem;font-size:clamp(1.0625rem,1.45vw,1.25rem);margin-top:.75rem;text-wrap:pretty}
+.button{display:flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.75rem 1.5rem;border-radius:.5rem;background:#000;font-weight:700;text-align:center;text-decoration:none;transition:background-color .18s ease-out,color .18s ease-out}
+
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cards a:active{background:#262626}
+.button:active{background:#fff;color:#000}
+@media(hover:hover) and (pointer:fine){
+.cards a:hover{background:#1c1c1c}
+.cards a:hover img{transform:scale(1.03)}
+.cards a:hover h3 svg{transform:translate(.12em,-.12em)}
+.button:hover{background:#fff;color:#000}
+}
+@media(max-width:46rem){
+header{grid-template-columns:1fr;gap:1.75rem}
+h1{font-size:clamp(3.5rem,20.5vw,7rem)}
+.cards{grid-template-columns:1fr;gap:.5rem}
+footer .wrap{grid-template-columns:1fr;gap:1.25rem}
+footer h2{font-size:clamp(3rem,16vw,6rem)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cards a:hover img,.cards a:hover h3 svg{transform:none}}
 </style>
 </head>
 <body>
-<main>
-<img src="/doodle.webp" width="804" height="680" alt="Doodle of a person dancing with headphones on">
-<h1>Sketch Together</h1>
-<p>Hey! This is an old site of mine, from when I did courses and events. Thanks for being part of it...</p>
-<p>I'm still making stuff. You can follow me here:</p>
-<ul>
-<li><a href="https://pablostanley.com"><span><b>My site</b><small>Everything I make</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="https://pablostanley.substack.com"><span><b>Substack</b><small>What I'm writing</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="https://medium.com/the-design-team"><span><b>Comics</b><small>The Design Team</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="https://pablostanley.com/illustrations"><span><b>Doodles</b><small>Free illustrations</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<header class="wrap">
+<div>
+<h1><span>sketch</span> <span>together</span> <span class="by">by pablo stanley</span></h1>
+<p class="hi">Hi, I'm Pablo Stanley. I design and I draw. Sketch Together was where I taught design, first on YouTube and later at events in Mexico City. I don't do the events anymore, but I'm still making things.</p>
+</div>
+<div class="teaching"><img src="/img/teaching.webp" width="1200" height="855" alt="Pablo Stanley teaching a design workshop to a room of people with laptops" fetchpriority="high"></div>
+</header>
+<main class="wrap">
+<h2 class="now">where to find me</h2>
+<ul class="cards">
+<li><a href="https://pablostanley.com"><div class="pic"><img src="/img/portfolio.webp" width="800" height="600" alt="Drawing of a guy with curly hair holding a red cube"></div><h3>Pablo Stanley's portfolio <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>All my products, design tools, characters and books.</p></a></li>
+<li><a href="https://pablostanley.substack.com"><div class="pic"><img src="/img/substack.webp" width="1200" height="800" alt="Ink drawing of a character in a big helmet with stickers"></div><h3>Pablo Stanley's newsletter <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>I write about design, AI and making things, on Substack.</p></a></li>
+<li><a href="https://medium.com/the-design-team"><div class="pic"><img src="/img/comics.webp" width="1024" height="658" loading="lazy" alt="Comic of a design team screaming in a yellow bus that is about to go off a cliff"></div><h3>The Design Team comics <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>Comics about working in a design team, on Medium.</p></a></li>
+<li><a href="https://pablostanley.com/illustrations"><div class="pic"><img src="/img/illustrations.webp" width="1200" height="733" loading="lazy" alt="Open Doodles, sketchy people running, dancing and reading on a mint background"></div><h3>Free illustrations <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1.5 10.5l9-9M3 1.5h7.5V9"/></svg></h3><p>Open Peeps, Humaaans, Open Doodles, Avataaars and more.</p></a></li>
 </ul>
 </main>
+<footer>
+<div class="wrap">
+<h2 lang="es">gracias!</h2>
+<p>If you came to an event or watched the videos, thank you.</p>
+<a class="button" href="https://pablostanley.substack.com">Get my newsletter</a>
+</div>
+</footer>
 </body>
 </html>
